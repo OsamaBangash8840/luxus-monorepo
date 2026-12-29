@@ -1,0 +1,327 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.homepage-carousel {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.slide {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+@media (max-width: 768px) {
+  .slide {
+    height: 75vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .slide {
+    height: 60vh;
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  padding: 1rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .overlay {
+    padding: 0.5rem;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 48 33% 97%; /* Warm Alabaster Plaster #FAF9F5 */
+    --foreground: 60 3% 8%; /* Deep Onyx #141413 */
+
+    --surface: 0 0% 100%; /* Pure Crisp White #FFFFFF */
+    --surface-elevated: 48 33% 97%; /* Warm Alabaster #FAF9F5 */
+    --surface-muted: 42 20% 94%; /* Subtle limestone wash */
+
+    --text-heading: 60 3% 8%; /* Deep Onyx #141413 */
+    --text-body: 45 3% 28%; /* Warm Mineral Umber #4A4946 */
+
+    --card: 0 0% 100%; /* Crisp White */
+    --card-foreground: 60 3% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 60 3% 8%;
+
+    --primary: 60 3% 8%; /* Deep Onyx #141413 */
+    --primary-foreground: 48 33% 97%; /* Warm Alabaster */
+
+    --secondary: 42 20% 92%; /* Hairline Limestone Wash */
+    --secondary-foreground: 60 3% 8%;
+
+    --muted: 42 20% 94%;
+    --muted-foreground: 45 3% 40%;
+    --accent: 38 44% 46%; /* Brushed Champagne Bronze #A88242 */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 35%; /* Subtle Terracotta #991B1B */
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 153 44% 21%; /* Deep Emerald #1E4E38 */
+    --success-foreground: 0 0% 100%;
+    --warning: 23 82% 31%; /* Curatorial Amber #92400E */
+    --warning-foreground: 0 0% 100%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 98%;
+
+    --border: 42 20% 90%; /* Hairline Limestone #EBE8E1 */
+    --input: 42 20% 90%;
+    --ring: 38 44% 46%; /* Bronze Focus Ring */
+
+    --chart-1: 38 44% 46%; /* Bronze */
+    --chart-2: 153 44% 21%; /* Emerald */
+    --chart-3: 60 3% 8%; /* Deep Onyx */
+    --chart-4: 23 82% 31%; /* Amber */
+    --chart-5: 0 70% 35%; /* Terracotta */
+
+    --radius: 0.125rem; /* 2px subtle architectural radius */
+
+    --sidebar-background: 48 33% 97%;
+    --sidebar-foreground: 60 3% 8%;
+    --sidebar-primary: 60 3% 8%;
+    --sidebar-primary-foreground: 48 33% 97%;
+    --sidebar-accent: 38 44% 46%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 42 20% 90%;
+    --sidebar-ring: 38 44% 46%;
+  }
+
+  .dark {
+    --background: 60 5% 5%; /* Obsidian Canvas #0C0C0B */
+    --foreground: 48 20% 95%; /* Alabaster Chalk #F5F4EE */
+
+    --surface: 60 4% 9%; /* Elevated Graphite #161615 */
+    --surface-elevated: 60 4% 11%; /* #1A1A18 */
+    --surface-muted: 60 4% 13%; /* #222220 */
+
+    --text-heading: 48 20% 95%; /* #F5F4EE */
+    --text-body: 42 6% 62%; /* Soft Muted Sand #9E9B93 */
+
+    --card: 60 4% 9%; /* #161615 */
+    --card-foreground: 48 20% 95%;
+    --popover: 60 4% 11%;
+    --popover-foreground: 48 20% 95%;
+
+    --primary: 48 20% 95%; /* Crisp contrast button */
+    --primary-foreground: 60 5% 5%;
+
+    --secondary: 60 4% 14%; /* #242422 */
+    --secondary-foreground: 48 20% 95%;
+
+    --muted: 60 4% 12%; /* #1E1E1C */
+    --muted-foreground: 42 6% 60%; /* #9E9B93 */
+    --accent: 43 65% 52%; /* Luminous Champagne Bronze #D4AF37 */
+    --accent-foreground: 60 5% 5%;
+
+    --destructive: 0 68% 48%; /* #CD3838 */
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 150 48% 38%; /* #329068 */
+    --success-foreground: 0 0% 100%;
+    --warning: 32 75% 45%; /* #C87820 */
+    --warning-foreground: 0 0% 100%;
+    --info: 43 65% 52%;
+    --info-foreground: 60 5% 5%;
+
+    --border: 45 4% 16%; /* Hairline Charcoal #292826 */
+    --input: 45 4% 16%;
+    --ring: 43 65% 52%;
+
+    --sidebar-background: 60 5% 5%;
+    --sidebar-foreground: 48 20% 95%;
+    --sidebar-primary: 48 20% 95%;
+    --sidebar-primary-foreground: 60 5% 5%;
+    --sidebar-accent: 43 65% 52%;
+    --sidebar-accent-foreground: 60 5% 5%;
+    --sidebar-border: 45 4% 16%;
+    --sidebar-ring: 43 65% 52%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary selection:text-primary-foreground;
+  }
+}
+/* ==========================================================================
+   Luxus Real Estate — Architectural Toast System (React-Toastify Theme)
+   ========================================================================== */
+
+:root,
+body,
+.Toastify {
+  --toastify-color-light: hsl(var(--card));
+  --toastify-color-dark: hsl(var(--card));
+  --toastify-color-info: hsl(var(--accent));
+  --toastify-color-success: hsl(var(--accent)); /* Champagne Bronze luxury tone instead of default green */
+  --toastify-color-warning: hsl(var(--warning));
+  --toastify-color-error: hsl(var(--destructive));
+  --toastify-icon-color-info: hsl(var(--accent));
+  --toastify-icon-color-success: hsl(var(--accent)); /* Bronze icon */
+  --toastify-icon-color-warning: hsl(var(--warning));
+  --toastify-icon-color-error: hsl(var(--destructive));
+  --toastify-color-progress-light: hsl(var(--accent));
+  --toastify-color-progress-dark: hsl(var(--accent));
+  --toastify-color-progress-success: hsl(var(--accent)); /* Bronze progress bar */
+  --toastify-toast-width: 380px;
+  --toastify-toast-background: hsl(var(--card));
+  --toastify-toast-min-height: 52px;
+  --toastify-font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --toastify-text-color-light: hsl(var(--foreground));
+  --toastify-text-color-dark: hsl(var(--foreground));
+}
+
+.Toastify__toast-container {
+  width: min(92vw, 400px);
+  padding: 8px;
+  z-index: 99999;
+}
+
+.Toastify__toast {
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  padding: 14px 16px;
+  border-radius: var(--radius) !important; /* 2px architectural crisp edges */
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  box-shadow: 0 10px 30px -4px rgba(20, 20, 19, 0.08), 0 4px 12px -2px rgba(20, 20, 19, 0.04) !important;
+  margin-bottom: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.Toastify__toast:hover {
+  box-shadow: 0 14px 36px -4px rgba(20, 20, 19, 0.12), 0 6px 16px -2px rgba(20, 20, 19, 0.06) !important;
+}
+
+.Toastify__toast-body {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  color: hsl(var(--foreground)) !important;
+}
+
+.Toastify__toast-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.Toastify__close-button {
+  color: hsl(var(--muted-foreground));
+  opacity: 0.5;
+  transition: opacity 0.15s ease, color 0.15s ease;
+  align-self: center;
+  padding: 4px;
+  margin-left: 12px;
+}
+
+.Toastify__close-button:hover {
+  opacity: 1;
+  color: hsl(var(--foreground));
+}
+
+.Toastify__close-button > svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* State Indicators: Thin Architectural Left Border & Icon Colors */
+/* Success uses Brushed Champagne Bronze (replaces default green) */
+.Toastify__toast--success {
+  border-left: 3px solid hsl(var(--accent)) !important;
+}
+.Toastify__toast--success .Toastify__toast-icon svg,
+.Toastify__toast--success .Toastify__toast-icon {
+  fill: hsl(var(--accent)) !important;
+  color: hsl(var(--accent)) !important;
+}
+.Toastify__progress-bar--success {
+  background: hsl(var(--accent)) !important;
+}
+
+.Toastify__toast--error {
+  border-left: 3px solid hsl(var(--destructive)) !important;
+}
+.Toastify__toast--error .Toastify__toast-icon svg,
+.Toastify__toast--error .Toastify__toast-icon {
+  fill: hsl(var(--destructive)) !important;
+  color: hsl(var(--destructive)) !important;
+}
+.Toastify__progress-bar--error {
+  background: hsl(var(--destructive)) !important;
+}
+
+.Toastify__toast--warning {
+  border-left: 3px solid hsl(var(--warning)) !important;
+}
+.Toastify__toast--warning .Toastify__toast-icon svg,
+.Toastify__toast--warning .Toastify__toast-icon {
+  fill: hsl(var(--warning)) !important;
+  color: hsl(var(--warning)) !important;
+}
+.Toastify__progress-bar--warning {
+  background: hsl(var(--warning)) !important;
+}
+
+.Toastify__toast--info {
+  border-left: 3px solid hsl(var(--accent)) !important;
+}
+.Toastify__toast--info .Toastify__toast-icon svg,
+.Toastify__toast--info .Toastify__toast-icon {
+  fill: hsl(var(--accent)) !important;
+  color: hsl(var(--accent)) !important;
+}
+.Toastify__progress-bar--info {
+  background: hsl(var(--accent)) !important;
+}
+
+.Toastify__toast--default {
+  border-left: 3px solid hsl(var(--primary)) !important;
+}
+.Toastify__progress-bar--default {
+  background: hsl(var(--primary)) !important;
+}
+
+/* 2px Hairline Progress Bar */
+.Toastify__progress-bar {
+  height: 2px !important;
+  opacity: 0.9 !important;
+  bottom: 0;
+  background: hsl(var(--accent)) !important;
+}
+
+.Toastify__progress-bar--bg {
+  opacity: 0.12;
+}
+
+
+/* Dark mode tile filter for Leaflet maps */
+.dark .leaflet-tile-pane {
+  filter: brightness(0.7) invert(1) contrast(1.2) hue-rotate(190deg) saturate(0.4);
+}
