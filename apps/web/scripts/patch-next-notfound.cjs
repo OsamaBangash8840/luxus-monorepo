@@ -6,9 +6,18 @@
 const fs = require('fs')
 const path = require('path')
 
+let nextDir
+try {
+  nextDir = path.dirname(
+    require.resolve('next/package.json', { paths: [process.cwd(), __dirname] })
+  )
+} catch {
+  nextDir = path.join(process.cwd(), 'node_modules', 'next')
+}
+
 const targetFiles = [
-  path.join(process.cwd(), 'node_modules', 'next', 'dist', 'shared', 'lib', 'router', 'utils', 'app-paths.js'),
-  path.join(process.cwd(), 'node_modules', 'next', 'dist', 'esm', 'shared', 'lib', 'router', 'utils', 'app-paths.js'),
+  path.join(nextDir, 'dist', 'shared', 'lib', 'router', 'utils', 'app-paths.js'),
+  path.join(nextDir, 'dist', 'esm', 'shared', 'lib', 'router', 'utils', 'app-paths.js'),
 ]
 
 for (const file of targetFiles) {
