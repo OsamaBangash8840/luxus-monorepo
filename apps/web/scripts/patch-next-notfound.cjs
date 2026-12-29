@@ -30,5 +30,7 @@ for (const file of targetFiles) {
     )
     fs.writeFileSync(file, content)
     console.log(`[patch] Applied Next.js 15 not-found fix to ${path.basename(file)}`)
+  } else {
+    console.log(`[patch] Next.js 15 not-found fix already present in ${path.basename(file)}`)
   }
 }
