@@ -1,0 +1,86 @@
+name: Test and Deploy Luxus Backend to AWS EC2
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/api/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/deploy-api.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Run Unit & Integration Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Test Suite
+        run: npm run test:api
+
+  deploy:
+    name: Deploy to EC2
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check EC2 Secrets
+        id: check_secrets
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          if [ -n "$EC2_HOST" ] && [ -n "$EC2_USER" ] && [ -n "$EC2_SSH_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "EC2 secrets (EC2_HOST, EC2_USER, EC2_SSH_KEY) are not yet configured. Skipping EC2 deployment."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout Code
+        if: steps.check_secrets.outputs.configured == 'true'
+        uses: actions/checkout@v4
+
+      - name: SSH into EC2 & Deploy
+        if: steps.check_secrets.outputs.configured == 'true'
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
+          script_stop: true
+          script: |
+            # Load environment PATH so PM2 & Node are available
+            export PATH=$PATH:/usr/bin:/usr/local/bin
+
+            echo "Navigating to monorepo directory..."
+            cd /var/www/luxus
+
+            echo "Discarding any server drift and pulling latest code..."
+            git reset --hard HEAD
+            git pull origin main
+
+            echo "Installing production dependencies for @luxus/api..."
+            npm ci --workspace=@luxus/api --omit=dev
+
+            echo "Restarting backend with PM2..."
+            pm2 restart luxus-backend
+
+            echo "Saving PM2 process list..."
+            pm2 save
+
+            echo "Deployment completed successfully!"
