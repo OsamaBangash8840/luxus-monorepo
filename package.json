@@ -1,0 +1,27 @@
+{
+  "name": "luxus-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LUXUS Real Estate — Full-Stack Monorepo (Next.js 15 + Express/Node.js)",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n \"API,WEB\" -c \"cyan,magenta\" \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:web": "npm run dev --workspace=@luxus/web",
+    "dev:api": "npm run dev --workspace=@luxus/api",
+    "build": "npm run build --workspace=@luxus/web",
+    "build:web": "npm run build --workspace=@luxus/web",
+    "start:web": "npm run start --workspace=@luxus/web",
+    "start:api": "npm run start --workspace=@luxus/api",
+    "test": "npm run test --workspace=@luxus/api",
+    "test:api": "npm run test --workspace=@luxus/api",
+    "typecheck": "npm run typecheck --workspace=@luxus/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "npm run format --workspace=@luxus/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
+
